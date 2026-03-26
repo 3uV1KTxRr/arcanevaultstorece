@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arcane Vault — Loja de Cards & Acessórios</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --gold-dim: #8a6c2a;
+    --deep: #0a0a0f;
+    --bg: #0f0e18;
+    --bg2: #13121f;
+    --bg3: #1a1828;
+    --surface: #1e1c30;
+    --surface2: #252340;
+    --text: #e8e0d0;
+    --text-dim: #9a9080;
+    --red: #c0392b;
+    --blue: #2471a3;
+    --green: #1e8449;
+    --white-mana: #d5d8dc;
+    --black-mana: #6c3483;
+    --border: rgba(201,168,76,0.25);
+    --glow: rgba(201,168,76,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── BACKGROUND TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 20% -10%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 110%, rgba(100,60,180,0.07) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 70px;
+    background: linear-gradient(180deg, rgba(10,10,15,0.98) 0%, rgba(10,10,15,0.80) 100%);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+
+  .nav-logo span { font-size: 1.5rem; }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cart {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'Cinzel', serif; font-size: 0.72rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 0.45rem 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .nav-cart:hover { background: var(--glow); border-color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-pentagram {
+    position: absolute;
+    width: 700px; height: 700px;
+    opacity: 0.04;
+    animation: slowspin 90s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes slowspin { to { transform: rotate(360deg); } }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(80px);
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(201,168,76,0.12), transparent 70%); top: -10%; left: -10%; }
+  .orb2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(100,60,200,0.1), transparent 70%); bottom: 0; right: -5%; animation-delay: -3s; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.08); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeup 0.8s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(2.8rem, 8vw, 6.5rem);
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeup 0.8s ease 0.5s forwards;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dim));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 1.25rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-dim);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    opacity: 0;
+    animation: fadeup 0.8s ease 0.7s forwards;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 1rem; justify-content: center;
+    opacity: 0;
+    animation: fadeup 0.8s ease 0.9s forwards;
+  }
+
+  @keyframes fadeup {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .btn-primary {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--deep);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    border: none;
+    padding: 0.9rem 2.2rem;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); }
+
+  .btn-outline {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 0.9rem 2.2rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .btn-outline:hover { background: var(--glow); border-color: var(--gold); }
+
+  /* ── MANA SYMBOLS DIVIDER ── */
+  .mana-bar {
+    display: flex; justify-content: center; align-items: center; gap: 1.2rem;
+    padding: 2rem 0;
+    position: relative; z-index: 1;
+  }
+
+  .mana-sym {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .mana-sym:hover { transform: scale(1.2); }
+
+  .mana-w { background: radial-gradient(circle, #f5f0e0, #c8b97a); color: #5a4a1a; box-shadow: 0 0 12px rgba(200,185,122,0.4); }
+  .mana-u { background: radial-gradient(circle, #5b9bd5, #1a4d8a); color: #e0efff; box-shadow: 0 0 12px rgba(91,155,213,0.4); }
+  .mana-b { background: radial-gradient(circle, #6c3483, #2c1040); color: #ddb0ff; box-shadow: 0 0 12px rgba(108,52,131,0.4); }
+  .mana-r { background: radial-gradient(circle, #e74c3c, #922b21); color: #ffd5d0; box-shadow: 0 0 12px rgba(231,76,60,0.4); }
+  .mana-g { background: radial-gradient(circle, #27ae60, #0e5e30); color: #c8ffc8; box-shadow: 0 0 12px rgba(39,174,96,0.4); }
+
+  /* ── SECTION TITLES ── */
+  section { position: relative; z-index: 1; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+    color: var(--text);
+    line-height: 1.15;
+  }
+
+  .section-line {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.2rem auto 0;
+  }
+
+  /* ── FEATURED / CATEGORIES ── */
+  .categories {
+    padding: 4rem 3rem;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .cat-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s;
+    text-decoration: none; color: inherit;
+    display: flex; flex-direction: column; align-items: flex-start;
+  }
+
+  .cat-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--glow), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+
+  .cat-card:hover { transform: translateY(-6px); border-color: var(--gold-dim); }
+  .cat-card:hover::before { opacity: 1; }
+
+  .cat-icon {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .cat-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .cat-desc {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .cat-arrow {
+    margin-top: 1.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    transition: color 0.2s, gap 0.2s;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .cat-card:hover .cat-arrow { color: var(--gold); }
+
+  /* ── PRODUCTS GRID ── */
+  .products-section {
+    padding: 4rem 3rem;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .products-filters {
+    display: flex; gap: 0.6rem; justify-content: center;
+    margin-bottom: 2.5rem; flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.45rem 1.1rem;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--glow);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold-dim);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 20px var(--glow);
+  }
+
+  .product-img {
+    width: 100%; aspect-ratio: 3/4;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-img-bg {
+    position: absolute; inset: 0;
+    opacity: 0.15;
+    transition: opacity 0.3s;
+  }
+
+  .product-card:hover .product-img-bg { opacity: 0.25; }
+
+  .bg-blue { background: linear-gradient(135deg, #1a4d8a, #0a2040); }
+  .bg-black { background: linear-gradient(135deg, #4a1a7a, #1a0530); }
+  .bg-red { background: linear-gradient(135deg, #8a1a1a, #3a0808); }
+  .bg-green { background: linear-gradient(135deg, #1a5a1a, #082008); }
+  .bg-white { background: linear-gradient(135deg, #8a7a4a, #4a3a1a); }
+  .bg-multi { background: linear-gradient(135deg, #4a1a5a, #1a3a5a); }
+  .bg-acessorio { background: linear-gradient(135deg, #2a2a3a, #0a0a1a); }
+
+  .product-badge {
+    position: absolute; top: 0.8rem; right: 0.8rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    z-index: 2;
+  }
+
+  .badge-new { background: var(--gold); color: var(--deep); }
+  .badge-hot { background: var(--red); color: white; }
+  .badge-promo { background: var(--green); color: white; }
+
+  .product-info {
+    padding: 1rem 1.2rem 1.2rem;
+  }
+
+  .product-type {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 0.3rem;
+  }
+
+  .product-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.88rem;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+
+  .product-set {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-dim);
+    margin-bottom: 0.8rem;
+  }
+
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 0.8rem;
+  }
+
+  .product-price {
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    color: var(--gold);
+  }
+
+  .product-price-old {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    text-decoration: line-through;
+    margin-right: 0.3rem;
+  }
+
+  .btn-add {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--deep);
+    background: var(--gold);
+    border: none;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .btn-add:hover { opacity: 0.85; transform: scale(1.04); }
+
+  /* ── BANNER ── */
+  .banner {
+    margin: 2rem 3rem;
+    padding: 3.5rem 4rem;
+    background: linear-gradient(135deg, var(--surface) 0%, var(--bg3) 100%);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    max-width: 1280px;
+    margin-left: auto; margin-right: auto;
+  }
+
+  .banner::before {
+    content: '⚔';
+    position: absolute;
+    right: 4rem; top: 50%;
+    transform: translateY(-50%) rotate(-15deg);
+    font-size: 10rem;
+    opacity: 0.04;
+    pointer-events: none;
+  }
+
+  .banner-text h2 {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+    color: var(--text);
+    margin-bottom: 0.6rem;
+  }
+
+  .banner-text p {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--text-dim);
+    max-width: 400px;
+  }
+
+  /* ── ACCESSORIES ── */
+  .accessories {
+    padding: 4rem 3rem;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .acc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .acc-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    transition: transform 0.25s, border-color 0.25s;
+    cursor: pointer;
+  }
+
+  .acc-card:hover { transform: translateY(-4px); border-color: var(--gold-dim); }
+
+  .acc-icon-wrap {
+    width: 56px; height: 56px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    background: var(--bg3);
+  }
+
+  .acc-details h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.88rem;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .acc-details p {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--text-dim);
+    margin-bottom: 0.6rem;
+    line-height: 1.5;
+  }
+
+  .acc-price {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    color: var(--gold);
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    padding: 5rem 3rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    position: relative; z-index: 1;
+  }
+
+  .newsletter h2 {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    color: var(--text);
+    margin-bottom: 0.7rem;
+  }
+
+  .newsletter p {
+    font-size: 1.05rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-dim);
+    margin-bottom: 2rem;
+  }
+
+  .newsletter-form {
+    display: flex; gap: 0; justify-content: center;
+    max-width: 480px; margin: 0 auto;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-right: none;
+    padding: 0.85rem 1.2rem;
+    color: var(--text);
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    outline: none;
+  }
+
+  .newsletter-form input::placeholder { color: var(--text-dim); }
+  .newsletter-form input:focus { border-color: var(--gold-dim); }
+
+  .newsletter-form button {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color: var(--deep);
+    border: none;
+    padding: 0.85rem 1.6rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+
+  .newsletter-form button:hover { opacity: 0.85; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    padding: 3.5rem 3rem 2rem;
+    position: relative; z-index: 1;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    max-width: 1280px; margin: 0 auto 3rem;
+  }
+
+  .footer-brand p {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--text-dim);
+    margin-top: 0.8rem;
+    line-height: 1.7;
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li { margin-bottom: 0.5rem; }
+
+  .footer-col ul a {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul a:hover { color: var(--text); }
+
+  .footer-bottom {
+    max-width: 1280px; margin: 0 auto;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  /* ── CART TOAST ── */
+  #toast {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--gold-dim);
+    padding: 1rem 1.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    z-index: 200;
+    transform: translateY(120px);
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .products-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .cat-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .acc-grid { grid-template-columns: 1fr; }
+    .banner { flex-direction: column; padding: 2rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .categories, .products-section, .accessories { padding: 2.5rem 1.5rem; }
+  }
+
+  @media (max-width: 480px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .hero-ctas { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <span>🔮</span> Arcane Vault
+  </a>
+  <ul class="nav-links">
+    <li><a href="#categorias">Categorias</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#acessorios">Acessórios</a></li>
+    <li><a href="#">Torneios</a></li>
+    <li><a href="#">Contato</a></li>
+  </ul>
+  <button class="nav-cart" onclick="showToast('Carrinho aberto!')">
+    🛒 Carrinho <span id="cart-count">(0)</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <svg class="hero-pentagram" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="50,5 61,35 95,35 68,57 79,91 50,70 21,91 32,57 5,35 39,35" fill="none" stroke="#c9a84c" stroke-width="0.5"/>
+    <circle cx="50" cy="50" r="48" fill="none" stroke="#c9a84c" stroke-width="0.3"/>
+  </svg>
+
+  <p class="hero-eyebrow">✦ A sua loja de TCG no Brasil ✦</p>
+  <h1 class="hero-title">
+    Arcane<br><em>Vault</em>
+  </h1>
+  <p class="hero-sub">Cards, booster packs, acessórios e tudo que um planeswalker precisa para dominar o multiverso.</p>
+  <div class="hero-ctas">
+    <button class="btn-primary" onclick="document.getElementById('cards').scrollIntoView({behavior:'smooth'})">Ver Catálogo</button>
+    <button class="btn-outline" onclick="document.getElementById('acessorios').scrollIntoView({behavior:'smooth'})">Acessórios</button>
+  </div>
+</section>
+
+<!-- MANA BAR -->
+<div class="mana-bar">
+  <div class="mana-sym mana-w" title="Branco">W</div>
+  <div class="mana-sym mana-u" title="Azul">U</div>
+  <div class="mana-sym mana-b" title="Preto">B</div>
+  <div class="mana-sym mana-r" title="Vermelho">R</div>
+  <div class="mana-sym mana-g" title="Verde">G</div>
+</div>
+
+<!-- CATEGORIAS -->
+<section id="categorias" class="categories">
+  <div class="section-header">
+    <span class="section-label">Navegue por</span>
+    <h2 class="section-title">Categorias</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="cat-grid">
+    <a class="cat-card" href="#">
+      <span class="cat-icon">🃏</span>
+      <span class="cat-name">Singles</span>
+      <p class="cat-desc">Cards avulsos de todas as edições, desde clássicos vintage até os lançamentos mais recentes.</p>
+      <span class="cat-arrow">Explorar →</span>
+    </a>
+    <a class="cat-card" href="#">
+      <span class="cat-icon">📦</span>
+      <span class="cat-name">Booster Packs & Boxes</span>
+      <p class="cat-desc">Pacotes lacrados, Set Boxes, Draft Boosters, Collector Boosters e muito mais.</p>
+      <span class="cat-arrow">Explorar →</span>
+    </a>
+    <a class="cat-card" href="#">
+      <span class="cat-icon">🧙‍♂️</span>
+      <span class="cat-name">Commander Decks</span>
+      <p class="cat-desc">Decks pré-construídos de Commander prontos para jogar, dos mais recentes aos clássicos.</p>
+      <span class="cat-arrow">Explorar →</span>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="cards" class="products-section">
+  <div class="section-header">
+    <span class="section-label">Destaques</span>
+    <h2 class="section-title">Cards em Destaque</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="products-filters">
+    <button class="filter-btn active" onclick="filterProducts('todos', this)">Todos</button>
+    <button class="filter-btn" onclick="filterProducts('singles', this)">Singles</button>
+    <button class="filter-btn" onclick="filterProducts('boosters', this)">Boosters</button>
+    <button class="filter-btn" onclick="filterProducts('commander', this)">Commander</button>
+  </div>
+
+  <div class="products-grid" id="products-grid">
+
+    <!-- Card 1 -->
+    <div class="product-card" data-cat="singles">
+      <div class="product-img bg-blue">
+        <div class="product-img-bg"></div>
+        <span class="product-badge badge-hot">Hot</span>
+        🌊
+      </div>
+      <div class="product-info">
+        <p class="product-type">Single · Azul</p>
+        <h3 class="product-name">Counterspell</h3>
+        <p class="product-set">Masters Edition II · LP</p>
+        <div class="product-footer">
+          <div>
+            <span class="product-price-old">R$ 45,00</span>
+            <span class="product-price">R$ 35,00</span>
+          </div>
+          <button class="btn-add" onclick="addCart('Counterspell')">+ Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card" data-cat="singles">
+      <div class="product-img bg-black">
+        <div class="product-img-bg"></div>
+        <span class="product-badge badge-new">Novo</span>
+        💀
+      </div>
+      <div class="product-info">
+        <p class="product-type">Single · Preto</p>
+        <h3 class="product-name">Demonic Tutor</h3>
+        <p class="product-set">Unlimited · NM</p>
+        <div class="product-footer">
+          <span class="product-price">R$ 280,00</span>
+          <button class="btn-add" onclick="addCart('Demonic Tutor')">+ Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card" data-cat="boosters">
+      <div class="product-img bg-multi">
+        <div class="product-img-bg"></div>
+        <span class="product-badge badge-new">Novo</span>
+        ✨
+      </div>
+      <div class="product-info">
+        <p class="product-type">Booster Box</p>
+        <h3 class="product-name">Duskmourn: House of Horror</h3>
+        <p class="product-set">36 Draft Boosters</p>
+        <div class="product-footer">
+          <span class="product-price">R$ 520,00</span>
+          <button class="btn-add" onclick="addCart('Duskmourn Box')">+ Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card" data-cat="singles">
+      <div class="product-img bg-red">
+        <div class="product-img-bg"></div>
+        🔥
+      </div>
+      <div class="product-info">
+        <p class="product-type">Single · Vermelho</p>
+        <h3 class="product-name">Lightning Bolt</h3>
+        <p class="product-set">Magic 2011 · NM</p>
+        <div class="product-footer">
+          <div>
+            <span class="product-price-old">R$ 18,00</span>
+            <span class="product-price">R$ 12,00</span>
+          </div>
+          <button class="btn-add" onclick="addCart('Lightning Bolt')">+ Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="product-card" data-cat="commander">
+      <div class="product-img bg-green">
+        <div class="product-img-bg"></div>
+        <span class="product-badge badge-new">Novo</span>
+        🌿
+      </div>
+      <div class="product-info">
+        <p class="product-type">Commander Deck</p>
+        <h3 class="product-name">Eldrazi Incursion</h3>
+        <p class="product-set">Commander 2024 · NM</p>
+        <div class="product-footer">
+          <span class="product-price">R$ 189,90</span>
+          <button class="btn-add" onclick="addCart('Eldrazi Incursion')">+ Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="product-card" data-cat="singles">
+      <div class="product-img bg-white">
+        <div class="product-img-bg"></div>
+        ☀️
+      </div>
+      <div class="product-info">
+        <p class="product-type">Single · Branco</p>
+        <h3 class="product-name">Swords to Plowshares</h3>
+        <p class="product-set">Ice Age · EX</p>
+        <div class="product-footer">
+          <span class="product-price">R$ 22,00</span>
+          <button class="btn-add" onclick="addCart('Swords to Plowshares')">+ Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="product-card" data-cat="boosters">
+      <div class="product-img bg-multi">
+        <div class="product-img-bg"></div>
+        <span class="product-badge badge-promo">-15%</span>
+        🎁
+      </div>
+      <div class="product-info">
+        <p class="product-type">Collector Booster Pack</p>
+        <h3 class="product-name">Bloomburrow Collector</h3>
+        <p class="product-set">15 cards · Foil garantido</p>
+        <div class="product-footer">
+          <div>
+            <span class="product-price-old">R$ 68,00</span>
+            <span class="product-price">R$ 57,80</span>
+          </div>
+          <button class="btn-add" onclick="addCart('Bloomburrow Collector')">+ Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="product-card" data-cat="commander">
+      <div class="product-img bg-black">
+        <div class="product-img-bg"></div>
+        🧟
+      </div>
+      <div class="product-info">
+        <p class="product-type">Commander Deck</p>
+        <h3 class="product-name">Grand Larceny</h3>
+        <p class="product-set">Commander 2024 · NM</p>
+        <div class="product-footer">
+          <span class="product-price">R$ 189,90</span>
+          <button class="btn-add" onclick="addCart('Grand Larceny')">+ Adicionar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BANNER PROMOÇÃO -->
+<div class="banner">
+  <div class="banner-text">
+    <h2>Torneio Semanal de Commander</h2>
+    <p>Toda sexta-feira, às 19h. Entrada gratuita. Premiação em crédito na loja para os 3 primeiros lugares!</p>
+  </div>
+  <button class="btn-primary" onclick="showToast('Inscrição realizada!')">Inscrever-se</button>
+</div>
+
+<!-- ACESSÓRIOS -->
+<section id="acessorios" class="accessories">
+  <div class="section-header">
+    <span class="section-label">Proteja seu deck</span>
+    <h2 class="section-title">Acessórios</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="acc-grid">
+    <div class="acc-card" onclick="addCart('Dragon Shield Matte')">
+      <div class="acc-icon-wrap">🛡️</div>
+      <div class="acc-details">
+        <h4>Dragon Shield Matte</h4>
+        <p>Sleeves premium, 100 unid. Disponíveis em diversas cores. Anti-reflexo.</p>
+        <span class="acc-price">R$ 49,90</span>
+      </div>
+    </div>
+    <div class="acc-card" onclick="addCart('Ultra Pro Deck Box')">
+      <div class="acc-icon-wrap">📁</div>
+      <div class="acc-details">
+        <h4>Ultra Pro Deck Box</h4>
+        <p>Caixa porta-deck para até 100 cards com sleeve duplo. Magnética.</p>
+        <span class="acc-price">R$ 39,90</span>
+      </div>
+    </div>
+    <div class="acc-card" onclick="addCart('BCW Binder 9 Pocket')">
+      <div class="acc-icon-wrap">📓</div>
+      <div class="acc-details">
+        <h4>Binder 9 Pockets</h4>
+        <p>Álbum colecionador com 20 páginas, suporte para 360 cards.</p>
+        <span class="acc-price">R$ 59,90</span>
+      </div>
+    </div>
+    <div class="acc-card" onclick="addCart('Tapete de Jogo MTG')">
+      <div class="acc-icon-wrap">🎯</div>
+      <div class="acc-details">
+        <h4>Tapete de Jogo MTG</h4>
+        <p>Tapete oficial 60x35cm, superfície antiderrapante, design exclusivo.</p>
+        <span class="acc-price">R$ 89,90</span>
+      </div>
+    </div>
+    <div class="acc-card" onclick="addCart('Dados MTG')">
+      <div class="acc-icon-wrap">🎲</div>
+      <div class="acc-details">
+        <h4>Set de Dados (7 peças)</h4>
+        <p>Dados de contador de vida, poison, token e geral. Edição especial MTG.</p>
+        <span class="acc-price">R$ 34,90</span>
+      </div>
+    </div>
+    <div class="acc-card" onclick="addCart('Commander Box Storage')">
+      <div class="acc-icon-wrap">🗄️</div>
+      <div class="acc-details">
+        <h4>Commander Storage Box</h4>
+        <p>Caixa organizadora para 4 decks de Commander com divisórias removíveis.</p>
+        <span class="acc-price">R$ 129,90</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2>Entre no Multiverso</h2>
+  <p>Receba novidades, lançamentos e ofertas exclusivas diretamente no seu e-mail.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="seu@email.com">
+    <button onclick="showToast('Inscrito com sucesso!')">Inscrever</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#">🔮 Arcane Vault</a>
+      <p>A loja especializada em Magic: The Gathering. Cards, boosters, acessórios e comunidade para todos os planeswalkers do Brasil.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Produtos</h4>
+      <ul>
+        <li><a href="#">Singles</a></li>
+        <li><a href="#">Booster Packs</a></li>
+        <li><a href="#">Commander Decks</a></li>
+        <li><a href="#">Acessórios</a></li>
+        <li><a href="#">Promoções</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Comunidade</h4>
+      <ul>
+        <li><a href="#">Torneios</a></li>
+        <li><a href="#">Draft Semanal</a></li>
+        <li><a href="#">Discord</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Suporte</h4>
+      <ul>
+        <li><a href="#">Frete & Entrega</a></li>
+        <li><a href="#">Devoluções</a></li>
+        <li><a href="#">Grading de Cards</a></li>
+        <li><a href="#">Contato</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Arcane Vault — Todos os direitos reservados</span>
+    <span>Magic: The Gathering® é marca registrada da Wizards of the Coast</span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+  let cartCount = 0;
+
+  function addCart(name) {
+    cartCount++;
+    document.getElementById('cart-count').textContent = `(${cartCount})`;
+    showToast(`"${name}" adicionado ao carrinho!`);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      const show = cat === 'todos' || card.dataset.cat === cat;
+      card.style.display = show ? 'block' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
